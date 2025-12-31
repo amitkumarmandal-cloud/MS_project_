@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deadline Reminder Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chatbox {
+      width: 360px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #1976d2;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 80%;
+      font-size: 14px;
+    }
+
+    .user {
+      background: #1976d2;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #e0e0e0;
+      color: black;
+      align-self: flex-start;
+    }
+
+    .input-box {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      outline: none;
+    }
+
+    button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #125aa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chatbox">
+    <div class="header">📅 Deadline Reminder Bot</div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">
+        Hi! I can remind you about assignments and deadlines 😊  
+        Try typing: <br>
+        👉 "add deadline" <br>
+        👉 "next deadline"
+      </div>
+    </div>
+
+    <div class="input-box">
+      <input id="userInput" placeholder="Type a message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = document.getElementById("messages");
+
+    let deadlines = [
+      { title: "DBMS Assignment", date: "5 Jan 2025" },
+      { title: "AI Project", date: "3 Jan 2025" }
+    ];
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (text === "") return;
+
+      addMessage(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        botReply(text.toLowerCase());
+      }, 500);
+    }
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.className = `msg ${sender}`;
+      msg.innerText = text;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function botReply(text) {
+      let reply = "Sorry, I didn't understand 😅";
+
+      if (text.includes("hello") || text.includes("hi")) {
+        reply = "Hello! 👋 How can I help you with deadlines?";
+      }
+      else if (text.includes("next deadline")) {
+        reply = `📌 Next Deadline:\n${deadlines[0].title} on ${deadlines[0].date}`;
+      }
+      else if (text.includes("add deadline")) {
+        reply = "✍️ Feature coming soon! (Backend needed)";
+      }
+      else if (text.includes("bye")) {
+        reply = "Goodbye! Stay on track 🚀";
+      }
+
+      addMessage(reply, "bot");
+    }
+  </script>
+
+</body>
+</html>
